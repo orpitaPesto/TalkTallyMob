@@ -11,8 +11,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { sessions } from '@/data/sessions';
 
-const TARGET_WORD = 'MAMA';
 const GOLD = '#d4af37';
 
 export default function PracticeSessionScreen() {
@@ -27,10 +27,14 @@ export default function PracticeSessionScreen() {
   const [isSimulating, setSimulating] = useState(false);
   const [status, setStatus] = useState('LISTENING');
 
-  const lessonTitle = useMemo(() => {
-    if (searchParams.lesson) return `Session ${searchParams.lesson}`;
-    return 'Session 1';
-  }, [searchParams]);
+  const sessionNumber = Number(searchParams.lesson ?? '1');
+  const currentSession = useMemo(
+    () => sessions.find((item) => item.sessionNumber === sessionNumber) ?? sessions[0],
+    [sessionNumber],
+  );
+  const prompt = currentSession.prompts[0];
+
+  const lessonTitle = `${currentSession.sessionNumber}. ${currentSession.title}`;
 
   useEffect(() => {
     const timer = setInterval(() => setElapsed((value) => Math.max(0, value - 1)), 1000);
@@ -58,7 +62,8 @@ export default function PracticeSessionScreen() {
           </View>
         </View>
 
-        <Text style={[styles.primaryTitle, { color: colors.text }]}>PRIMARY SOUNDS (BILABIALS)</Text>
+        <Text style={[styles.primaryTitle, { color: colors.text }]}>{lessonTitle}</Text>
+        <Text style={[styles.progressLabel, { color: colors.subtext }]}>{currentSession.focusSound}</Text>
         <View style={styles.progressRow}>
           <Text style={[styles.progressText, { color: colors.subtext }]}>CARD POINTER</Text>
           <View style={styles.progressBarBackground}>
@@ -68,15 +73,15 @@ export default function PracticeSessionScreen() {
         </View>
 
         <View style={[styles.card, { borderColor: GOLD, backgroundColor: '#111827' }]}> 
-          <Text style={styles.emoji}>👶</Text>
-          <Text style={styles.targetWord}>{TARGET_WORD}</Text>
-          <Text style={styles.phoneme}>PHONEME SCHEMA: /M/</Text>
-          <Text style={styles.definition}>Calling mother or caregiver</Text>
+          <Text style={styles.emoji}>{currentSession.emoji}</Text>
+          <Text style={styles.targetWord}>{prompt.phrase.toUpperCase()}</Text>
+          <Text style={styles.phoneme}>PHONEME SCHEMA: {prompt.phoneme}</Text>
+          <Text style={styles.definition}>{prompt.translationDesc}</Text>
         </View>
 
         <View style={[styles.pointerCard, { borderColor: colors.border, backgroundColor: colors.background }]}> 
           <Text style={[styles.pointerTitle, { color: colors.text }]}>PARENT ACTION POINTER</Text>
-          <Text style={[styles.pointerBody, { color: colors.subtext }]}>MAKE PROLONGED LIP CONTACT. PROMPT: 'M-M-MAMA!'</Text>
+          <Text style={[styles.pointerBody, { color: colors.subtext }]}>{prompt.tip}</Text>
         </View>
 
         <View style={[styles.audioMeter, { borderColor: colors.border }]}> 
@@ -126,6 +131,7 @@ const styles = StyleSheet.create({
   },
   elapsedText: { color: '#fff', fontSize: 12, fontWeight: '700' },
   primaryTitle: { fontSize: 24, fontWeight: '800', marginTop: 8 },
+  progressLabel: { fontSize: 14, marginBottom: 4 },
   progressRow: { gap: 10 },
   progressText: { fontSize: 12, textTransform: 'uppercase', letterSpacing: 1.2 },
   progressBarBackground: {

@@ -10,15 +10,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Link } from 'expo-router';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Colors } from '@/constants/Colors';
+import { sessions } from '@/data/sessions';
 
 const GOLD = '#d4af37';
-const lessons = [
-  { id: '1', title: 'Bilabials', focus: 'MAMA, PAPA, BALL', words: 5 },
-  { id: '2', title: 'Nasals', focus: 'M, N, NG', words: 4 },
-  { id: '3', title: 'Sibilants', focus: 'S, Z, SH', words: 3 },
-  { id: '4', title: 'Vowels', focus: 'A, E, I, O, U', words: 6 },
-  { id: '5', title: 'Liquids', focus: 'L, R', words: 3 },
-];
 
 export default function HomeScreen() {
   const colorScheme = useColorScheme();
@@ -57,19 +51,19 @@ export default function HomeScreen() {
 
         <View style={[styles.recommendation, { backgroundColor: '#fef7dc' }]}> 
           <Text style={[styles.recommendTitle, { color: '#b45309' }]}>Smart Recommended Lesson</Text>
-          <Text style={[styles.recommendFocus, { color: '#7c2d12' }]}>Bilabials</Text>
-          <Text style={[styles.recommendCopy, { color: '#92400e' }]}>Adaptive exercise based on historical performance.</Text>
-          <Link href="../session?lesson=1" style={[styles.recommendAction, { backgroundColor: GOLD }]}>Launch Practice</Link>
+          <Text style={[styles.recommendFocus, { color: '#7c2d12' }]}>{sessions[0].title}</Text>
+          <Text style={[styles.recommendCopy, { color: '#92400e' }]}>{sessions[0].description}</Text>
+          <Link href={`../session?lesson=${sessions[0].sessionNumber}`} style={[styles.recommendAction, { backgroundColor: GOLD }]}>Launch Practice</Link>
         </View>
 
         <Text style={[styles.sectionTitle, { color: colors.text }]}>Practice Syllabus</Text>
         <View style={styles.grid}> 
-          {lessons.map((lesson) => (
-            <Link key={lesson.id} href={`../session?lesson=${lesson.id}`} style={[styles.lessonCard, { borderColor: colors.border, backgroundColor: colors.card }]}> 
-              <Text style={[styles.lessonNumber, { color: GOLD }]}>Session {lesson.id}</Text>
+          {sessions.map((lesson) => (
+            <Link key={lesson.sessionNumber} href={`../session?lesson=${lesson.sessionNumber}`} style={[styles.lessonCard, { borderColor: colors.border, backgroundColor: colors.card }]}> 
+              <Text style={[styles.lessonNumber, { color: GOLD }]}>Session {lesson.sessionNumber}</Text>
               <Text style={[styles.lessonTitle, { color: colors.text }]}>{lesson.title}</Text>
-              <Text style={[styles.lessonFocus, { color: colors.subtext }]}>{lesson.focus}</Text>
-              <Text style={[styles.lessonCounter, { color: colors.subtext }]}>{lesson.words} word targets</Text>
+              <Text style={[styles.lessonFocus, { color: colors.subtext }]}>{lesson.focusSound}</Text>
+              <Text style={[styles.lessonCounter, { color: colors.subtext }]}>{lesson.prompts.length} word targets</Text>
             </Link>
           ))}
         </View>
