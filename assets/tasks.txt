@@ -1,0 +1,96 @@
+ Task 1: Demographic Onboarding
+This is the entry screen for the toddler’s demographic configuration. It provides a clean, welcoming interface inside the smartphone wrapper:
+Brand Identity & Title: Features a prominent, stylized gold icon badge, a minimalist serif title (TalkTally Mobile), and a subtitle marking it as a "Caregiver Speech Companion."
+Toddler Demographic Form: Centered on an integrated slate card containing:
+Text Input: An input field styled with active gold border highlights to enter the Toddler First Name (e.g., Darsh).
+Age Cohort Selector: A dropdown menu to select the target developmental range (12–18m, 18–24m, 24–30m, 30–36m) to dynamically load the appropriate curriculum parameters.
+Workspace Action: A primary gold button labeled Initialize Workspace that validates the form and securely caches the profile anonymous keys in localStorage.
+
+🎙️ Task 2: Acoustic Room Calibration
+This is the setup screen for adjusting sound thresholds to match quiet rooms or filter out white noise:
+Equalizer & Metering Display: Features a prominent circular microphone hub with a dynamic halo ripple animation that flashes during scanning.
+Real-time dB Volume Trackers: Houses a high-fidelity visual sound bar meter showing amplitude ranges in real-time, accompanied by exact numerical decibel metadata (e.g., Ambient Floor and Gate Threshold).
+Calibration Controls: Features the Calibrate Room action trigger which executes a 2-second automatic scan to calibrate the quiet room baseline, pairing with a Done button to return home.
+
+📖 Task 3: Interactive Practice Syllabus
+The primary homescreen screen layout detailing therapeutic speech milestones:
+Header Profile Block: Shows the toddler’s profile avatar (e.g., gold circular icon DA), first name Darsh, age portfolio cohort, and a shortcut link to calibrate microphone settings.
+Smart Recommended Lesson Box: Combines a glowing gold ambient banner recommending an adaptive lesson based on historical performance (e.g., Bilabials, Nasals) with a quick launch play trigger.
+Practice Syllabus Timeline: Houses a scrollable grid displaying the comprehensive speech curriculum, detailed into modular lesson blocks displaying the lesson number, descriptive title focus, target sound types, and word counters.
+Navigation Bar: A premium bottom tab menu enabling caregivers to toggle instantly between the Syllabus and History DB views.
+
+⚡ Task 4: Active Speech Trigger Cards
+The core interactive practice view that guides active therapy and listens for vocal responses:
+Timer & Card Pointer Tracker: Features a continuous real-time session elapsed timer at the top alongside a progress indicator showing the exact card index (e.g., 1 of 5 targets).
+Speech Flashcard Viewport: Centers a large clinical visual flashcard showing:
+Floating graphic emoji representations.
+Large, bold, space-grotesk display typography of target words (e.g., MAMA, BALL).
+Phoneme schemas and a detailed phonetic translation definition.
+A dedicated monospace Parent Action Pointer instruction box offering real-time articulation tips for caregivers.
+Acoustic Feedback Loop: Integrates a live, multicolor audio visualizer bar that pulses fluidly with vocal amplitude changes, displaying current threshold calibrations.
+Outcome Validation Controls: A primary tactile gold button labeled Confirm vocal output, alongside ghost actions to skip unresponsive tries or manually simulate sound capture events.
+
+Task 5:
+When a caregiver clicks on any session milestone tile in the TalkTally Syllabus Browser, the application transitions smoothly to the Telemetry Practice Mode workspace designed specifically for active parent-child vocal coaching.
+The interactive screen is structured as follows:
+Active Context Headers:
+TELEMETRY PRACTICE MODE: Placed at the top left to show that the system is listening to microphone inputs.
+5S ELAPSED: A clean, technical countdown indicator styled inside a dark pill button wrapper at the top right tracker.
+PRIMARY SOUNDS (BILABIALS): Displayed prominently in deep-serif typography to highlight the focus of the current phonetic target.
+CARD POINTER: A high-contrast linear gold progress bar indicating that this is the 1 OF 5 TARGETS (e.g., teaching "MAMA" inside Session 1).
+Core Central Diagnostic Card:
+Framed within a soft, dark background block with custom gold borders.
+Centered with a cute infant-face emoji at the top to focus the child's raw attention.
+The targeted syllable is spelled out in massive white serif typography: MAMA.
+Underneath, the precise clinical phonetic key is detailed: PHONEME SCHEMA: /M/.
+A short, humble, developer-standard subtitle translates the target's cognitive relationship: "Calling mother or caregiver".
+Parent Action Pointer Coaching Panel:
+A secondary outline card explicitly designed for the caregiver, titled PARENT ACTION POINTER.
+Provides clear, actionable articulatory instruction notes to prompt the toddler, reading: MAKE PROLONGED LIP CONTACT. PROMPT: 'M-M-MAMA!'.
+Acoustic Feedback Loop & Calibration Meters:
+Located below the syllable card, tracking live speech telemetry coordinates.
+Features a series of gold volume LED bars that bounce dynamically as the microphone registers vocal amplitude.
+Lists the calculated room audio limits: FLOOR: -42 DB (measured room volume) and GATE: -45 DB (automatic threshold filter level set to screen out ambient hums/clatter).
+Direct Tactile Interactive Triggers:
+A massive primary CTA button glows in a gold contour shape, reading ✓ CONFIRM VOCAL OUTPUT. This allows the parent to manually validate and save the registered pronunciation directly.
+Two secondary split buttons sit at the base: UNRESPONSIVE / SKIP (to skip silent steps or toggle card pointers) and SIMULATE AUDIO (to test the system using browser sound files).
+
+🏆 Task 6: Lesson Completion & Sync Summary
+The diagnostic summary screen that displays at the successful conclusion of a lesson:
+Celebration Banner: Renders a large graphic emoji indicator pairing with a congratulations display and the session's ledger documentation note.
+Acoustic Performance Readout: Displays an diagnostic results breakdown detailing:
+Acoustic Accuracy: A high-impact scoring rating displayed in gold.
+Syllabus Pointer: Progress stats illustrating phonetic words matched against targets (e.g., 3 / 5 phonetic words).
+Database Synchronizer Status: A dynamic status ticker flashing real-time sync updates:
+If online: Green verification indicator reading DB SYNC TELEMETRY UPDATED!
+If offline: A yellow buffer warning indicating the session has been safely queued in local storage memory.
+Return Trigger: A primary button titled Return to History DB to view cumulative diagnostic progress logs.
+
+
+Task 7 Screencast Blueprint
+The Task 7: Historic Practice DB representing the parent and clinician-facing review logs in the mobile viewport is designed around a premium Swiss-grid theme, incorporating a high-contrast charcoal black base and gold typographic accents.
+Here is a structural breakdown of everything visible on the screen:
+1. Top Profile Header
+Toddler Avatar Capsule: A circular gold emblem showing the initials DA for the toddler profile.
+Toddler Name: Displays the active registration name Darsh in a clean, bold tracking sans-serif font.
+Target Developmental Milestone: Sub-head reads 12-18M PORTFOLIO to indicate the phonetic developmental cohort selected for this profile.
+Configuration Shortcut: A subtle micro-slider icon at the top-right allows parents or clinicians to access microphone threshold calibrations instantly.
+2. Header Status & Counter
+Section Banner Header: Left-aligned uppercase text reads HISTORIC PRACTICE DB in a strict monospace style.
+Log Aggregate Badge: Right-aligned clean pill badge reading 2 LOGS, tracking the cumulative sessions stored locally on the client's device.
+3. Historic Practice Feed & Session Cards
+A vertical list of performance reports loaded dynamically from localStorage.
+Primary Sound Milestone: The card displays the active syllabus item, e.g., Session 1: PRIMARY SOUNDS (BILABIALS), alongside a cute newborn icon 👶.
+Acoustic Accuracy Scoring: Highlighted in gold (e.g., 60% Acc or 100% Acc) to provide instant visual feedback on speech phoneme closeness.
+Milestone Target Ratio: Monitors completed targets such as 3/5 targets or 5/5 targets formatted in mono values.
+Playable Voice Records: Feature a row under the header PLAY RECORDED VOCALS::
+Tactile outline buttons with glowing play indicators represent specific word targets: ▶ BALL, ▶ BABY, and ▶ PAPA.
+Interactive Playback: Clinicians or parents can tap these buttons directly to replay the toddler's actual recorded speech waveforms parsed into offline Base64 data buffers.
+Card Footers: Contain clean timestamp markers showing when the practice occurred (e.g., 07:53 PM) combined with an uppercase status badge COMPLETED.
+4. Bottom Calibration Rail
+Mic Activity Indicator: Centered and styled with a pulsing gold status dot that reports READY (-45 DB) to show that the phone's threshold noise-gates are operational.
+Profile Path Key: A link button reading EDIT PROFILE allows parents to go back and reconfigure name and age ranges.
+5. Persistent Bottom Navigation Control Area
+Navigation Tabs Slot:
+Syllabus Tab: Inactive state represented by a home icon, designed to return users back to the speech milestones.
+History DB Tab (Active): Visualized in gold with an active soundwave sparkline icon. It carries a floating 2 notification bubble showing how many logs are saved on the phone's virtual disk.
